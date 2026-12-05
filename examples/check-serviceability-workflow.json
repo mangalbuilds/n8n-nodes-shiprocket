@@ -1,0 +1,39 @@
+{
+  "name": "Shiprocket Serviceability Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "resource": "courier",
+        "operation": "checkServiceability",
+        "pickupPostcode": "110001",
+        "deliveryPostcode": "400001",
+        "weight": 0.5,
+        "cod": false
+      },
+      "id": "shiprocket-serviceability",
+      "name": "Shiprocket",
+      "type": "n8n-nodes-shiprocket.shiprocket",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "credentials": {
+        "shiprocketApi": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "Shiprocket API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [[{ "node": "Shiprocket", "type": "main", "index": 0 }]]
+    }
+  }
+}
